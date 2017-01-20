@@ -1,0 +1,1 @@
+Placeholder for the new Configuration API.  Deprecated code will point to this page.
