@@ -1,4 +1,4 @@
-Have you ever used a serializer and discovered there are three "states" for circular references?  Usually classified by an enumeration (the close cousin of [booleanitis](https://softwareengineering.stackexchange.com/questions/147977/is-it-wrong-to-use-a-boolean-parameter-to-determine-behavior) -- in fact, there are _no_ `enum`'s used in EXSv2):
+Have you ever used a serializer and discovered there are three "states" for circular references?  Usually classified by an enumeration (the close cousin of [booleanitis](https://softwareengineering.stackexchange.com/questions/147977/is-it-wrong-to-use-a-boolean-parameter-to-determine-behavior)):
 
 - Ignore ([wat?](https://www.youtube.com/watch?v=MCn9lL94sxQ))
 - Handle
