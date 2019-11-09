@@ -16,4 +16,4 @@ Additionally, please make use of our documentation tag seen here:
 You can see the history of questions asked that we feel could eventually
 be added to our documentation. We'll eventually get to it, we swear. 😆
 
-For now, you can continue by [reading our FAQs](https://github.com/ExtendedXmlSerializer/ExtendedXmlSerializer/wiki/02.-FAQs) or [learning some basics](https://github.com/ExtendedXmlSerializer/ExtendedXmlSerializer/wiki/03.-The-Basics).
+For now, you can continue by [reading our FAQs](https://github.com/ExtendedXmlSerializer/ExtendedXmlSerializer/wiki/01.-FAQs) or [learning some basics](https://github.com/ExtendedXmlSerializer/ExtendedXmlSerializer/wiki/02.-The-Basics).
