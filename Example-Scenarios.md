@@ -1,73 +1,99 @@
 ## Create an Extension
 
-TBD
+Creating an extension is at the heart of ExtendedXmlSerializer's extension model.
 
-## Serialization of Dictionary
+In this very simple example, we are going to extend the configuration container that creates our root serializer to create a content serializer so that it always add the number `42` whenever it encounters number during both serialization and deserialization.
 
-You can serialize generic dictionary, that can store any type.
-
-``` csharp
-    public class TestClass
-    {
-        public Dictionary<int, string> Dictionary { get; set; }
-    }
-```
+Here's our subject:
 
 ``` csharp
-    TestClass obj = new TestClass
-    {
-        Dictionary = new Dictionary<int, string>
-        {
-            {1, "First"},
-            {2, "Second"},
-            {3, "Other"},
-        }
-    };
+	sealed class Subject
+	{
+		public int Number { get; set; }
+	}
 ```
 
-Output XML will look like:
+If we create an instance of this subject with its `Number` set to `10`, it will serialize that value with `52` and then deserialize with a 
+
+Now, why on earth would we ever want to do this?! For demonstration purposes, of course! 😁
+
+All of the code provided in this article can be [found in the form of a passing test as defined here](https://github.com/ExtendedXmlSerializer/home/blob/9824a628c911f6d46e1cb73d08be8e3200240cbe/test/ExtendedXmlSerializer.Tests.ReportedIssues/Issue282Tests_Extension.cs#L17-L80).
+
+Let's begin by defining our extension:
+
+``` csharp
+    sealed class Extension : ISerializerExtension
+	{
+		public static Extension Default { get; } = new Extension();
+
+		Extension() {}
+
+		public IServiceRepository Get(IServiceRepository parameter) => parameter.DecorateContentsWith<Contents>()
+		                                                                        .Then();
+
+		void ICommand<IServices>.Execute(IServices parameter) {}
+
+		sealed class Contents : IContents
+		{
+			readonly IContents        _previous;
+			readonly ISerializer<int> _number;
+
+			public Contents(IContents previous)
+				: this(previous, new AnswerToEverythingSerializer(previous.Get(typeof(int)).For<int>())) {}
+
+			public Contents(IContents previous, ISerializer<int> number)
+			{
+				_previous = previous;
+				_number   = number;
+			}
+
+			public ISerializer Get(TypeInfo parameter)
+				=> parameter == typeof(int) ? _number.Adapt() : _previous.Get(parameter);
+		}
+
+		sealed class AnswerToEverythingSerializer : ISerializer<int>
+		{
+			readonly ISerializer<int> _previous;
+
+			public AnswerToEverythingSerializer(ISerializer<int> previous) => _previous = previous;
+
+			public int Get(IFormatReader parameter) => _previous.Get(parameter) + 42;
+
+			public void Write(IFormatWriter writer, int instance)
+			{
+				_previous.Write(writer, instance + 42);
+			}
+		}
+	}
+```
+
+Here this extension is used to register the `AnswerToEverythingSerializer` whenever a content serializer is requested for the type of `int`.  The `AnswerToEverythingSerializer` adds `42` to a number when it serializes and then `42` again to a value when it deserializes it.
+
+Now let's create a container that is extended with this extension:
+
+``` csharp
+	IExtendedXmlSerializer serializer = new ConfigurationContainer().EnableImplicitTyping(typeof(Subject))
+	                                                                .Extend(Extension.Default)
+	                                                                .Create();
+	var content = serializer.Serialize(new Subject(){Number = 10});
+```
+
+When we inspect the `content` above, we get the following XML:
 
 ``` xml
-    <?xml version="1.0" encoding="utf-8"?>
-    <TestClass xmlns="clr-namespace:ExtendedXmlSerializer.Samples.Dictianary;assembly=ExtendedXmlSerializer.Samples">
-      <Dictionary>
-        <Item xmlns="https://extendedxmlserializer.github.io/system">
-          <Key>1</Key>
-          <Value>First</Value>
-        </Item>
-        <Item xmlns="https://extendedxmlserializer.github.io/system">
-          <Key>2</Key>
-          <Value>Second</Value>
-        </Item>
-        <Item xmlns="https://extendedxmlserializer.github.io/system">
-          <Key>3</Key>
-          <Value>Other</Value>
-        </Item>
-      </Dictionary>
-    </TestClass>
+<?xml version=""1.0"" encoding=""utf-8""?>
+<Subject><Number>52</Number></Subject>
 ```
 
-If you use `UseOptimizedNamespaces` function xml will look like:
+Now let's deserialize it:
 
-``` xml
-    <?xml version="1.0" encoding="utf-8"?>
-    <TestClass xmlns:sys="https://extendedxmlserializer.github.io/system" xmlns:exs="https://extendedxmlserializer.github.io/v2" xmlns="clr-namespace:ExtendedXmlSerializer.Samples.Dictianary;assembly=ExtendedXmlSerializer.Samples">
-      <Dictionary>
-        <sys:Item>
-          <Key>1</Key>
-          <Value>First</Value>
-        </sys:Item>
-        <sys:Item>
-          <Key>2</Key>
-          <Value>Second</Value>
-        </sys:Item>
-        <sys:Item>
-          <Key>3</Key>
-          <Value>Other</Value>
-        </sys:Item>
-      </Dictionary>
-    </TestClass>
+``` csharp
+var number = serializer.Deserialize<Subject>(content).Number;
 ```
+
+Inspecting the `number` variable reveals `94` as it added `42` to the serialized value of `52`.
+
+This is a very contrived example but hopefully it will communicate the power of the extension model that is provided in ExtendedXmlSerializer.  For a working example of the code above, [check out the passing test](https://github.com/ExtendedXmlSerializer/home/blob/9824a628c911f6d46e1cb73d08be8e3200240cbe/test/ExtendedXmlSerializer.Tests.ReportedIssues/Issue282Tests_Extension.cs#L17-L80) that is in our test suite that demonstrates the above scenario.
 
 ## Register Custom Serializer
 
@@ -138,6 +164,73 @@ The above will create the following XML:
 ```
 
 The above code can be [viewed as a passing test here](https://github.com/ExtendedXmlSerializer/home/blob/master/test/ExtendedXmlSerializer.Tests.ReportedIssues/Issue282Tests.cs#L12-L56).
+
+## Serialization of Dictionary
+
+You can serialize generic dictionary, that can store any type.
+
+``` csharp
+    public class TestClass
+    {
+        public Dictionary<int, string> Dictionary { get; set; }
+    }
+```
+
+``` csharp
+    TestClass obj = new TestClass
+    {
+        Dictionary = new Dictionary<int, string>
+        {
+            {1, "First"},
+            {2, "Second"},
+            {3, "Other"},
+        }
+    };
+```
+
+Output XML will look like:
+
+``` xml
+    <?xml version="1.0" encoding="utf-8"?>
+    <TestClass xmlns="clr-namespace:ExtendedXmlSerializer.Samples.Dictianary;assembly=ExtendedXmlSerializer.Samples">
+      <Dictionary>
+        <Item xmlns="https://extendedxmlserializer.github.io/system">
+          <Key>1</Key>
+          <Value>First</Value>
+        </Item>
+        <Item xmlns="https://extendedxmlserializer.github.io/system">
+          <Key>2</Key>
+          <Value>Second</Value>
+        </Item>
+        <Item xmlns="https://extendedxmlserializer.github.io/system">
+          <Key>3</Key>
+          <Value>Other</Value>
+        </Item>
+      </Dictionary>
+    </TestClass>
+```
+
+If you use `UseOptimizedNamespaces` function xml will look like:
+
+``` xml
+    <?xml version="1.0" encoding="utf-8"?>
+    <TestClass xmlns:sys="https://extendedxmlserializer.github.io/system" xmlns:exs="https://extendedxmlserializer.github.io/v2" xmlns="clr-namespace:ExtendedXmlSerializer.Samples.Dictianary;assembly=ExtendedXmlSerializer.Samples">
+      <Dictionary>
+        <sys:Item>
+          <Key>1</Key>
+          <Value>First</Value>
+        </sys:Item>
+        <sys:Item>
+          <Key>2</Key>
+          <Value>Second</Value>
+        </sys:Item>
+        <sys:Item>
+          <Key>3</Key>
+          <Value>Other</Value>
+        </sys:Item>
+      </Dictionary>
+    </TestClass>
+```
 
 ## Migrate XML Based on Older Class Model
 
