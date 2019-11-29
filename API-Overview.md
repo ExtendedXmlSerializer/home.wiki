@@ -14,11 +14,13 @@ At the heart of ExtendedXmlSerializer's configuration is a fluent API. Example:
         .Create();
 ```
 
-As such, there are three primary components that you will work with to configure ExtendedXmlSerializer:
+As such, there are three primary configuration components that you will work with to configure ExtendedXmlSerializer:
 
 - `ConfigurationContainer`
 - `TypeConfiguration<T>`
 - `MemberConfiguration<T, TMember>`
+
+We will start this API Overview with exploring these three configuration elements, and then move onto other primary components used throughout ExtendedXmlSerializer.
 
 ## `ConfigurationContainer`
 TBD
