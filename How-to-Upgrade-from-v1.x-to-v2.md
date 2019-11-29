@@ -1,8 +1,4 @@
-Finally, if you have documents from v1, you will need to upgrade them to
-v2 to work. This involves reading the document in an instance of v1
-serializer, and then writing it in an instance of v2 serializer. We have
-provided the ExtendedXmlSerializer.Legacy nuget package to assist in
-this goal.
+Finally, if you have documents from v1, you will need to upgrade them to v2 to work. This involves reading the document in an instance of v1 serializer, and then writing it in an instance of v2 serializer. We have provided the `ExtendedXmlSerializer.Legacy` [nuget package](https://www.nuget.org/packages/ExtendedXmlSerializer.Legacy) to assist in this goal.
 
 ``` xml
     <?xml version="1.0" encoding="utf-8"?>
