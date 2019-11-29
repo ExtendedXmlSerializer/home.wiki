@@ -1,3 +1,75 @@
+## Monitor Serialization Pipeline
+
+One scenario that you might want to engage in is to monitor events during the serialization (and deserialization) process.  You might want to do this for logging or storage purposes.
+
+The `ISerializationMonitor` has the following callbacks:
+
+- `OnSerializing`
+- `OnSerialized`
+- `OnDeserializing`
+- `OnActivating`
+- `OnActivated`
+- `OnDeserialized`
+
+Let's run through a very simple example of this scenario by storing a list of strings whenever they are encountered during a serialization via the `OnSerialized` callback.
+
+The code written here can be [seen in a passing test defined in our test suite here](https://github.com/ExtendedXmlSerializer/home/blob/633274f853684222b4818abbb789bdec41590662/test/ExtendedXmlSerializer.Tests.ReportedIssues/Issue282Tests_Monitor.cs#L14-L52).
+
+First, define the monitor:
+
+``` csharp
+	sealed class Monitor : ISerializationMonitor<string>
+	{
+		readonly List<string> _store;
+
+		public Monitor(List<string> store) => _store = store;
+
+		public void OnSerializing(IFormatWriter writer, string instance) {}
+
+		public void OnSerialized(IFormatWriter writer, string instance)
+		{
+			_store.Add(instance);
+		}
+
+		public void OnDeserializing(IFormatReader reader, Type instanceType) {}
+
+		public void OnActivating(IFormatReader reader, Type instanceType) {}
+
+		public void OnActivated(string instance) {}
+
+		public void OnDeserialized(IFormatReader reader, string instance) {}
+	}
+```
+
+And our subject:
+
+``` csharp
+	sealed class Subject
+	{
+		public string Message { get; set; }
+	}
+```
+
+And finally our serializer instance:
+
+``` csharp
+	var instances = new List<string>();
+	IExtendedXmlSerializer serializer = new ConfigurationContainer().Type<string>()
+	                                                                .WithMonitor(new Monitor(instances))
+	                                                                .Create();
+```
+
+Now let's serialize one of our subject's with a message:
+
+```
+	const string message = "Hello World!";
+	serializer.Serialize(new Subject {Message = message});
+```
+
+When we poll the `instances` variable above now, we see that it contains the `Hello World!` message.
+
+For a full working test demonstrating this scenario, [see the test described here](https://github.com/ExtendedXmlSerializer/home/blob/633274f853684222b4818abbb789bdec41590662/test/ExtendedXmlSerializer.Tests.ReportedIssues/Issue282Tests_Monitor.cs#L14-L52).
+
 ## Create an Extension
 
 Creating an extension is at the heart of ExtendedXmlSerializer's extension model.
