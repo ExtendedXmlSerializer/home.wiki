@@ -85,7 +85,7 @@ You have full control over the serialization of a particular type.  Consider the
 
 Now, while it is possible to use `EnableParameterizedContent` [[feature](https://github.com/ExtendedXmlSerializer/home/wiki/Features#immutable-classes-and-content), [API](https://extendedxmlserializer.github.io/documentation/reference/ExtendedXmlSerializer.ExtensionMethodsForContent.html#ExtendedXmlSerializer_ExtensionMethodsForContent_EnableParameterizedContent_ExtendedXmlSerializer_Configuration_IConfigurationContainer_)] to serialize and deserialize the above contract, what we want to demonstrate here is the ability to have full control over how the above is stored and retrieved.
 
-The following code can be [found in a passing test stored here](https://github.com/ExtendedXmlSerializer/home/blob/issues/docs/i282/test/ExtendedXmlSerializer.Tests.ReportedIssues/Issue282Tests.cs#L12-L25).
+The following code can be [found in a passing test stored here](https://github.com/ExtendedXmlSerializer/home/blob/master/test/ExtendedXmlSerializer.Tests.ReportedIssues/Issue282Tests.cs#L12-L56).
 
 First, let's create a serializer:
 
@@ -110,7 +110,9 @@ First, let's create a serializer:
 	}
 ```
 
-The above is very rudimentary and extremely error-prone (especially the `int.Parse` call, but again what we are demonstrating here is full control over the serialization and deserialization process for this particular type.  If you feel so inclined (and maybe a little crazy 😅), you could even modify the serializer to send and retrieve data from a database.
+The above is very rudimentary and extremely error-prone (particularly the `int.Parse` call), but again what we are demonstrating here is full control over the serialization and deserialization process for this particular type.  If you feel so inclined (and maybe a little crazy 😅), you could even modify the serializer to send and retrieve data from a database.
+
+That is the point (and power!) of this scenario, as well as demonstrating how to register a serializer for a particular type.
 
 Now that we have the serializer created, let's register it and create a root container:
 
@@ -131,7 +133,7 @@ The above will create the following XML:
 <Subject xmlns="clr-namespace:Namespace;assembly=Assembly">Hello World!|123</Subject>
 ```
 
-The above code can be [viewed as a passing test here](https://github.com/ExtendedXmlSerializer/home/blob/issues/docs/i282/test/ExtendedXmlSerializer.Tests.ReportedIssues/Issue282Tests.cs#L12-L25).
+The above code can be [viewed as a passing test here](https://github.com/ExtendedXmlSerializer/home/blob/master/test/ExtendedXmlSerializer.Tests.ReportedIssues/Issue282Tests.cs#L12-L56).
 
 ## Migrate Old Version of XML
 
