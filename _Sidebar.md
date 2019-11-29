@@ -1,0 +1,7 @@
+[Welcome](https://github.com/ExtendedXmlSerializer/home/wiki/Home)
+- [FAQs](https://github.com/ExtendedXmlSerializer/home/wiki/FAQs)
+- [The Basics](https://github.com/ExtendedXmlSerializer/home/wiki/The-Basics)
+- [Features](https://github.com/ExtendedXmlSerializer/home/wiki/Features#experimental)
+	- [Popular](https://github.com/ExtendedXmlSerializer/home/wiki/Features#popular)
+	- [Notable](https://github.com/ExtendedXmlSerializer/home/wiki/Features#notable)
+	- [Experimental](https://github.com/ExtendedXmlSerializer/home/wiki/Features#experimental)
