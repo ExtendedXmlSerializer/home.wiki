@@ -20,11 +20,29 @@ As such, there are three primary components that you will work with to configure
 - `TypeConfiguration<T>`
 - `MemberConfiguration<T, TMember>`
 
-## ConfigurationContainer
+## `ConfigurationContainer`
 TBD
 
-## TypeConfiguration
+### Configuration Profiles
 TBD
 
-## MemberConfiguration
+## `TypeConfiguration`
+TBD
+
+## `MemberConfiguration`
+TBD
+
+## `ISerializer`
+TBD
+
+## `IElement`
+TBD
+
+## `IContents`
+TBD
+
+## `IConverter`
+TBD
+
+## `ISerializerExtension`
 TBD
