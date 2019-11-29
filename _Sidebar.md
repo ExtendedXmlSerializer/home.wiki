@@ -2,7 +2,7 @@
 
 - [FAQs](https://github.com/ExtendedXmlSerializer/home/wiki/FAQs)
 - [The Basics](https://github.com/ExtendedXmlSerializer/home/wiki/The-Basics)
-- [Features](https://github.com/ExtendedXmlSerializer/home/wiki/Features#experimental)
+- [Features](https://github.com/ExtendedXmlSerializer/home/wiki/Features)
  	- [Popular](https://github.com/ExtendedXmlSerializer/home/wiki/Features#popular)
  	- [Notable](https://github.com/ExtendedXmlSerializer/home/wiki/Features#notable)
  	- [Experimental](https://github.com/ExtendedXmlSerializer/home/wiki/Features#experimental)
