@@ -1,4 +1,8 @@
-## Serialization of dictionary
+## Create an Extension
+
+TBD
+
+## Serialization of Dictionary
 
 You can serialize generic dictionary, that can store any type.
 
@@ -65,7 +69,7 @@ If you use `UseOptimizedNamespaces` function xml will look like:
     </TestClass>
 ```
 
-## Custom serialization
+## Register Custom Serializer
 
 You have full control over the serialization of a particular type.  Consider the following class structure:
 
@@ -135,7 +139,7 @@ The above will create the following XML:
 
 The above code can be [viewed as a passing test here](https://github.com/ExtendedXmlSerializer/home/blob/master/test/ExtendedXmlSerializer.Tests.ReportedIssues/Issue282Tests.cs#L12-L56).
 
-## Migrate Old Version of XML
+## Migrate XML Based on Older Class Model
 
 In standard XMLSerializer you can't deserialize XML in case you change
 model. In ExtendedXMLSerializer you can create migrator for each class
