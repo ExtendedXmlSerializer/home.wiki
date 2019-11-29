@@ -7,3 +7,6 @@
  	- [Experimental](https://github.com/ExtendedXmlSerializer/home/wiki/Features#experimental)
 * [API Overview](https://github.com/ExtendedXmlSerializer/home/wiki/API-Overview)
 * [Example Scenarios](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios)
+
+[Documentation Site](https://extendedxmlserializer.github.io/documentation/)
+	- [API Reference](https://extendedxmlserializer.github.io/documentation/reference/)
