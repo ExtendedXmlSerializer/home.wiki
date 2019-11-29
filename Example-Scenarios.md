@@ -2,7 +2,7 @@
 
 One scenario that you might want to engage in is to monitor events during the serialization (and deserialization) process.  You might want to do this for logging or storage purposes.
 
-The `ISerializationMonitor` has the following callbacks:
+The `ISerializationMonitor` [[link](https://extendedxmlserializer.github.io/documentation/reference/ExtendedXmlSerializer.ExtensionModel.Instances.ISerializationMonitor-1.html)] has the following callbacks:
 
 - `OnSerializing`
 - `OnSerialized`
