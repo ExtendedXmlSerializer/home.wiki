@@ -1,4 +1,4 @@
-At the heart of ExtendedXmlSerializer's configuration is a fluent API. Example:
+At the heart of ExtendedXmlSerializer's configuration sits a fluent API. Example:
 
 ``` csharp
     IExtendedXmlSerializer serializer = new ConfigurationContainer()
