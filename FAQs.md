@@ -6,7 +6,7 @@ Any commonly encountered issues and/or questions arising from reported issues wi
 
 The primary vision and purpose of ExtendedXMLSerializer is to serialize a .NET object graph into an XML document, and then be able to read (deserialize) back into memory using the same documents created with it.
 
-You can consider this serializer a standalone hybrid of the `System.Xml.XmlSerializer` and the powerful `System.Xaml` serializer.
+You can consider this serializer a standalone hybrid that sits somewhere betweeen the classic `System.Xml.XmlSerializer` and the powerful `System.Xaml` serializer.
 
 ## System.Xml.Serializer vs. ExtendedXmlSerializer
 
@@ -22,7 +22,7 @@ If you would like to talk about support of a classic feature that does not appea
 
 **I have documents that were serialized with the classic `System.Xml.XmlSerializer`.  Can they be read with ExtendedXMLSerializer?**
 
-Typically, yes.  But some features are not supported -- either because they have not yet been brought to our attention or we cannot due to current designs.  For instance, lists serialized with an element name configured via the `ElementAttributeAttribute` [don't do so well with ExtendedXmlSerializer](https://github.com/ExtendedXmlSerializer/ExtendedXmlSerializer/issues/240).  `XmlTextAttribute` also [gets a little grumpy](https://github.com/ExtendedXmlSerializer/ExtendedXmlSerializer/issues/242).
+Typically, yes.  But some features are not supported -- either because they have not yet been brought to our attention or we cannot due to current designs.  For instance, lists serialized with an element name configured via the `ElementAttributeAttribute` that result in implicit content (that is, do not explicitly state the property name in the document) [don't do so well with ExtendedXmlSerializer](https://github.com/ExtendedXmlSerializer/ExtendedXmlSerializer/issues/240).  `XmlTextAttribute` also [gets a little grumpy](https://github.com/ExtendedXmlSerializer/ExtendedXmlSerializer/issues/242).
 
 If you find that you run into an incompatibility, our recommendation is to:
 
