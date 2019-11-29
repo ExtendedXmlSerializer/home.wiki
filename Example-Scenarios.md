@@ -67,56 +67,71 @@ If you use `UseOptimizedNamespaces` function xml will look like:
 
 ## Custom serialization
 
-If your class has to be serialized in a non-standard way:
+You have full control over the serialization of a particular type.  Consider the following class structure:
 
 ``` csharp
-    public class TestClass
-    {
-        public TestClass(string paramStr, int paramInt)
-        {
-            PropStr = paramStr;
-            PropInt = paramInt;
-        }
-    
-        public string PropStr { get; private set; }
-        public int PropInt { get; private set; }
-    }
+	public class Subject
+	{
+		public Subject(string text, int number)
+		{
+			Text   = text;
+			Number = number;
+		}
+
+		public string Text { get; }
+		public int Number { get; }
+	}
 ```
 
-You must create custom serializer:
+Now, while it is possible to use `EnableParameterizedContent` [[feature](https://github.com/ExtendedXmlSerializer/home/wiki/Features#immutable-classes-and-content), [API](https://extendedxmlserializer.github.io/documentation/reference/ExtendedXmlSerializer.ExtensionMethodsForContent.html#ExtendedXmlSerializer_ExtensionMethodsForContent_EnableParameterizedContent_ExtendedXmlSerializer_Configuration_IConfigurationContainer_)] to serialize and deserialize the above contract, what we want to demonstrate here is the ability to have full control over how the above is stored and retrieved.
+
+The following code can be [found in a passing test stored here](https://github.com/ExtendedXmlSerializer/home/blob/issues/docs/i282/test/ExtendedXmlSerializer.Tests.ReportedIssues/Issue282Tests.cs#L12-L25).
+
+First, let's create a serializer:
 
 ``` csharp
-    public class TestClassSerializer : IExtendedXmlCustomSerializer<TestClass>
-    {
-        public TestClass Deserialize(XElement element)
-        {
-            XElement xElement = element.Member("String");
-            XElement xElement1 = element.Member("Int");
-            if (xElement != null && xElement1 != null)
-            {
-                string strValue = xElement.Value;
-    
-                int intValue = Convert.ToInt32(xElement1.Value);
-                return new TestClass(strValue, intValue);
-            }
-            throw new InvalidOperationException("Invalid xml for class TestClassWithSerializer");
-        }
-    
-        public void Serializer(XmlWriter writer, TestClass obj)
-        {
-            writer.WriteElementString("String", obj.PropStr);
-            writer.WriteElementString("Int", obj.PropInt.ToString(CultureInfo.InvariantCulture));
-        }
-    }
+	sealed class SubjectSerializer : ISerializer<Subject>
+	{
+		public static SubjectSerializer Default { get; } = new SubjectSerializer();
+
+		SubjectSerializer() {}
+
+		public Subject Get(IFormatReader parameter)
+		{
+			var parts  = parameter.Content().Split('|');
+			var result = new Subject(parts[0], int.Parse(parts[1]));
+			return result;
+		}
+
+		public void Write(IFormatWriter writer, Subject instance)
+		{
+			writer.Content($"{instance.Text}|{instance.Number}");
+		}
+	}
 ```
 
-Then, you have to add custom serializer to configuration of TestClass:
+The above is very rudimentary and extremely error-prone (especially the `int.Parse` call, but again what we are demonstrating here is full control over the serialization and deserialization process for this particular type.  If you feel so inclined (and maybe a little crazy 😅), you could even modify the serializer to send and retrieve data from a database.
+
+Now that we have the serializer created, let's register it and create a root container:
 
 ``` csharp
-    IExtendedXmlSerializer serializer = new ConfigurationContainer().Type<TestClass>()
-                                                                    .CustomSerializer(new TestClassSerializer())
-                                                                    .Create();
+	IExtendedXmlSerializer serializer = new ConfigurationContainer().Type<Subject>()
+	                                                                .Register()
+	                                                                .Serializer()
+	                                                                .Using(SubjectSerializer.Default)
+	                                                                .Create();
+    Subject instance = new Subject("Hello World!", 123);
+	string contents = serializer.Serialize(instance);
 ```
+
+The above will create the following XML:
+
+``` xml
+<?xml version="1.0" encoding="utf-8"?>
+<Subject xmlns="clr-namespace:Namespace;assembly=Assembly">Hello World!|123</Subject>
+```
+
+The above code can be [viewed as a passing test here](https://github.com/ExtendedXmlSerializer/home/blob/issues/docs/i282/test/ExtendedXmlSerializer.Tests.ReportedIssues/Issue282Tests.cs#L12-L25).
 
 ## Migrate Old Version of XML
 
