@@ -93,7 +93,7 @@ var number = serializer.Deserialize<Subject>(content).Number;
 
 Inspecting the `number` variable reveals `94` as it added `42` to the serialized value of `52`.
 
-This is a very contrived example but hopefully it will communicate the power of the extension model that is provided in ExtendedXmlSerializer.  For a working example of the code above, [check out the passing test](https://github.com/ExtendedXmlSerializer/home/blob/9824a628c911f6d46e1cb73d08be8e3200240cbe/test/ExtendedXmlSerializer.Tests.ReportedIssues/Issue282Tests_Extension.cs#L17-L80) that is in our test suite that demonstrates the above scenario.
+This is a very contrived example but hopefully it communicates the power of the extension model that is available in ExtendedXmlSerializer.  For a working example of the code above, [check out the passing test](https://github.com/ExtendedXmlSerializer/home/blob/9824a628c911f6d46e1cb73d08be8e3200240cbe/test/ExtendedXmlSerializer.Tests.ReportedIssues/Issue282Tests_Extension.cs#L17-L80) that is in our test suite that demonstrates the above scenario.
 
 ## Register Custom Serializer
 
