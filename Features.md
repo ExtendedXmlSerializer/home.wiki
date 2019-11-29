@@ -1,4 +1,4 @@
-With [the basics](https://github.com/ExtendedXmlSerializer/ExtendedXmlSerializer/wiki/03.-The-Basics) out of the way, we can turn our attention to what really makes ExtendedXmlSeralizer tick: its extensible featureset.
+With [the basics](https://github.com/ExtendedXmlSerializer/ExtendedXmlSerializer/wiki/The-Basics) out of the way, we can turn our attention to what really makes ExtendedXmlSeralizer tick: its extensible featureset.
 As its name suggests, ExtendedXmlSeralizer offers a very flexible (but
 albeit new) extension model from which you can build your own
 extensions. Pretty much all if not all features you encounter with
