@@ -36,7 +36,7 @@ TBD
 
 # Application Components
 
-Now that we have explored the configuration components, we'll briefly dive into the other featured components used throughout ExtendedXmlSerializer.
+Now that we have explored the configuration components, let's briefly dive into the other featured components used throughout ExtendedXmlSerializer.
 
 ## `ISerializer`
 TBD
