@@ -1,5 +1,4 @@
 [Welcome](https://github.com/ExtendedXmlSerializer/home/wiki/Home)
-
 - [FAQs](https://github.com/ExtendedXmlSerializer/home/wiki/FAQs)
 - [The Basics](https://github.com/ExtendedXmlSerializer/home/wiki/The-Basics)
 
@@ -11,7 +10,6 @@
 [API Overview](https://github.com/ExtendedXmlSerializer/home/wiki/API-Overview)
 
 [Example Scenarios](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios)
-
 - [Create an Extension](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios#create-an-extension)
 - [Register Custom Serializer](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios#register-custom-serializer)
 - [Serialization of Dictionary](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios#serialization-of-dictionary)
