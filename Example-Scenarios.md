@@ -30,14 +30,14 @@ Let's first start with a simple configuration profile:
 Now let's create a configuration container with the profile.  The configuration profile will apply its encapsulated configurations to the container once it has been created. We do this through the use of a `ConfiguredProfile.New` call:
 
 ``` csharp
-	var container = ConfiguredContainer.New<SimpleProfile>();
+	IConfigurationContainer container = ConfiguredContainer.New<SimpleProfile>();
 
-	var serializer = container.UseAutoFormatting()
+	IExtendedXmlSerializer serializer = container.UseAutoFormatting()
 	                          .EnableImplicitTyping(typeof(Subject))
 	                          .UseOptimizedNamespaces()
 	                          .Create();
 	var instance = new Subject {Message = "Hello World!"};
-	var document = serializer.Serialize(instance);
+	string document = serializer.Serialize(instance);
 ```
 
 And the result:
@@ -72,14 +72,14 @@ You can also combine configuration profiles:
 Create:
 
 ``` csharp
-	var container = ConfiguredContainer.New<ComplexProfile>();
+	IConfigurationContainer container = ConfiguredContainer.New<ComplexProfile>();
 
-	var serializer = container.UseAutoFormatting()
+	IExtendedXmlSerializer serializer = container.UseAutoFormatting()
 	                          .EnableImplicitTyping(typeof(Subject))
 	                          .UseOptimizedNamespaces()
 	                          .Create();
 	var instance = new Subject {Message = "Hello World!", Number = 123};
-	var document = serializer.Serialize(instance);
+	string document = serializer.Serialize(instance);
 ```
 
 Result:
@@ -155,7 +155,7 @@ Now let's serialize one of our subject's with a message:
 
 ```
 	const string message = "Hello World!";
-	serializer.Serialize(new Subject {Message = message});
+	string document = serializer.Serialize(new Subject {Message = message});
 ```
 
 When we poll the `instances` variable above now, we see that it contains the `Hello World!` message.
@@ -239,10 +239,10 @@ Now let's create a container that is extended with this extension:
 	IExtendedXmlSerializer serializer = new ConfigurationContainer().EnableImplicitTyping(typeof(Subject))
 	                                                                .Extend(Extension.Default)
 	                                                                .Create();
-	var content = serializer.Serialize(new Subject(){Number = 10});
+	string document = serializer.Serialize(new Subject(){Number = 10});
 ```
 
-When we inspect the `content` above, we get the following XML:
+When we inspect the `document` variable above, we get the following XML:
 
 ``` xml
 <?xml version=""1.0"" encoding=""utf-8""?>
@@ -252,7 +252,7 @@ When we inspect the `content` above, we get the following XML:
 Now let's deserialize it:
 
 ``` csharp
-var number = serializer.Deserialize<Subject>(content).Number;
+var number = serializer.Deserialize<Subject>(document).Number;
 ```
 
 Inspecting the `number` variable reveals `94` as it added `42` to the serialized value of `52`.
@@ -317,7 +317,7 @@ Now that we have the serializer created, let's register it and create a root con
 	                                                                .Using(SubjectSerializer.Default)
 	                                                                .Create();
     Subject instance = new Subject("Hello World!", 123);
-	string contents = serializer.Serialize(instance);
+	string document = serializer.Serialize(instance);
 ```
 
 The above will create the following XML:
