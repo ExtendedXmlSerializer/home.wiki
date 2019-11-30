@@ -30,7 +30,7 @@ The `ConfigurationContainer` is considered the root-level entry object in Extend
 Is is through the use of the `ConfigurationContainer`'s `Type<T>` method call [[link](https://extendedxmlserializer.github.io/documentation/reference/ExtendedXmlSerializer.ExtensionMethodsForConfiguration.html#ExtendedXmlSerializer_ExtensionMethodsForConfiguration_Type__1_ExtendedXmlSerializer_Configuration_IConfigurationContainer_)] that we are able to configure types, which we explore in the next section.
 
 ### Configuration Profiles
-[[API Reference](https://extendedxmlserializer.github.io/documentation/reference/ExtendedXmlSerializer.Configuration.IConfigurationProfile.html)]
+| [[API Reference](https://extendedxmlserializer.github.io/documentation/reference/ExtendedXmlSerializer.Configuration.IConfigurationProfile.html)]
 
 But first. :)  A quick note about configuration profiles.  Configuration containers can be configured via configuration profiles, which are pre-configured, encapsulated components that can be shared across projects that configure configuration containers in a particular away.  You can [see these in action here](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios#configuration-profiles).
 
