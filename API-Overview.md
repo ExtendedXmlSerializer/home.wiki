@@ -23,19 +23,19 @@ As such, there are three primary configuration components that you will work wit
 We start this API Overview by exploring these three configuration elements, then move onto other primary components used throughout ExtendedXmlSerializer.
 
 ## `ConfigurationContainer` 
-> [[API Reference](https://extendedxmlserializer.github.io/documentation/reference/ExtendedXmlSerializer.Configuration.ConfigurationContainer.html)]
+> [API Reference](https://extendedxmlserializer.github.io/documentation/reference/ExtendedXmlSerializer.Configuration.ConfigurationContainer.html)
 
 The `ConfigurationContainer` is considered the root-level entry object in ExtendedXmlSerializer.  All root serializers created in ExtendedXmlSerializer are done through a `ConfigurationContainer` after it has been created and configured.
 
 Is is through the use of the `ConfigurationContainer`'s `Type<T>` method call [[link](https://extendedxmlserializer.github.io/documentation/reference/ExtendedXmlSerializer.ExtensionMethodsForConfiguration.html#ExtendedXmlSerializer_ExtensionMethodsForConfiguration_Type__1_ExtendedXmlSerializer_Configuration_IConfigurationContainer_)] that we are able to configure types, which we explore in the next section.
 
 ### Configuration Profiles
-> [[API Reference](https://extendedxmlserializer.github.io/documentation/reference/ExtendedXmlSerializer.Configuration.IConfigurationProfile.html)]
+> [API Reference](https://extendedxmlserializer.github.io/documentation/reference/ExtendedXmlSerializer.Configuration.IConfigurationProfile.html)
 
 But first. :)  A quick note about configuration profiles.  Configuration containers can be configured via configuration profiles, which are pre-configured, encapsulated components that can be shared across projects that configure configuration containers in a particular away.  You can [see these in action here](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios#configuration-profiles).
 
 ## `TypeConfiguration`
-[[API Reference](https://extendedxmlserializer.github.io/documentation/reference/ExtendedXmlSerializer.Configuration.ITypeConfiguration-1.html)]
+> [API Reference](https://extendedxmlserializer.github.io/documentation/reference/ExtendedXmlSerializer.Configuration.ITypeConfiguration-1.html)
 
 A type configuration is a root-level component in ExtendedXmlSerializer, and is accessed by calling the `Type<T>` method [[link](https://extendedxmlserializer.github.io/documentation/reference/ExtendedXmlSerializer.ExtensionMethodsForConfiguration.html#ExtendedXmlSerializer_ExtensionMethodsForConfiguration_Type__1_ExtendedXmlSerializer_Configuration_IConfigurationContainer_)] on the `ConfigurationContainer`.
 
@@ -43,7 +43,7 @@ With a `TypeConfiguration` configuration object, a system is able to configure a
 
 ## `MemberConfiguration`
 
-[[API Reference](https://extendedxmlserializer.github.io/documentation/reference/ExtendedXmlSerializer.Configuration.IMemberConfiguration-2.html)]
+> [API Reference](https://extendedxmlserializer.github.io/documentation/reference/ExtendedXmlSerializer.Configuration.IMemberConfiguration-2.html)
 
 The member configuration is where configuration occurs for a type's member within a configuration container.  Using this object, a system can configure how a type's member is serialized and deserialized during their respective processes.
 
@@ -53,30 +53,30 @@ Now that we have explored the configuration components, let's briefly dive into 
 
 ## `ISerializer`
 
-[[API Reference]()]
+> [API Reference]()
 
 TBD
 
 ## `IElement`
 
-[[API Reference]()]
+> [API Reference]()
 
 TBD
 
 ## `IContents`
 
-[[API Reference]()]
+> [API Reference]()
 
 TBD
 
 ## `IConverter`
 
-[[API Reference]()]
+> [API Reference]()
 
 TBD
 
 ## `ISerializerExtension`
 
-[[API Reference]()]
+> [API Reference]()
 
 TBD
