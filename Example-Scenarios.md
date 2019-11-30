@@ -20,9 +20,10 @@ Let's first start with a simple configuration profile:
 
 		SimpleProfile() {}
 
-		public IConfigurationContainer Get(IConfigurationContainer parameter) => parameter.Type<Subject>()
-		                                                                                  .Member(x => x.Message)
-		                                                                                  .Name("NewMessage");
+		public IConfigurationContainer Get(IConfigurationContainer parameter) 
+			=> parameter.Type<Subject>()
+		                .Member(x => x.Message)
+		                .Name("NewMessage");
 	}
 ```
 
@@ -61,9 +62,10 @@ You can also combine configuration profiles:
 
 		NumberProfile() {}
 
-		public IConfigurationContainer Get(IConfigurationContainer parameter) => parameter.Type<Subject>()
-		                                                                                  .Member(x => x.Number)
-		                                                                                  .Name("NewNumber");
+		public IConfigurationContainer Get(IConfigurationContainer parameter) 
+			=> parameter.Type<Subject>()
+                        .Member(x => x.Number)
+                        .Name("NewNumber");
 	}
 ```
 
@@ -86,7 +88,7 @@ Result:
 <?xml version="1.0" encoding="utf-8"?><Issue282Tests_Profiles-Subject Number="123" NewMessage="Hello World!" />
 ```
 
-All of the above code is verified and can be [reviewed in a passing test within our test suite here](https://github.com/ExtendedXmlSerializer/home/blob/6a7b4674e4abd9070309da4fd1b5b75cc9bbfe7b/test/ExtendedXmlSerializer.Tests.ReportedIssues/Issue282Tests_Profiles.cs).
+The above code is verified and can be [reviewed in a passing test within our test suite here](https://github.com/ExtendedXmlSerializer/home/blob/6a7b4674e4abd9070309da4fd1b5b75cc9bbfe7b/test/ExtendedXmlSerializer.Tests.ReportedIssues/Issue282Tests_Profiles.cs).
 
 ## Monitor Serialization Pipeline
 
