@@ -329,6 +329,52 @@ The above will create the following XML:
 
 The above code can be [viewed as a passing test here](https://github.com/ExtendedXmlSerializer/home/blob/master/test/ExtendedXmlSerializer.Tests.ReportedIssues/Issue282Tests.cs#L12-L56).
 
+## Register a Converter
+
+While registering a serializer is meant for more complex serialization scenarios, you can use an `IConverter<T>` for simple `string`-based conversion implementations.  Let's walk through a simple example here.
+
+First, start by defining your converter for a type:
+
+``` csharp
+	sealed class Subject
+	{
+		public string Message { get; set; }
+	}
+
+	sealed class SubjectConverter : ConverterBase<Subject>
+	{
+		public static SubjectConverter Default { get; } = new SubjectConverter();
+
+		SubjectConverter() {}
+
+		public override Subject Parse(string data) => new Subject {Message = data};
+
+		public override string Format(Subject instance) => instance.Message;
+	}
+```
+
+Register it and serialize:
+
+``` csharp
+	IExtendedXmlSerializer serializer = new ConfigurationContainer().EnableImplicitTyping(typeof(Subject))
+	                                                                .Type<Subject>()
+	                                                                .Register()
+	                                                                .Converter()
+	                                                                .Using(SubjectConverter.Default)
+	                                                                .Create();
+
+	var instance = new Subject {Message = "Hello World!"};
+	string document = serializer.Serialize(instance);
+```
+
+Result:
+
+``` xml
+<?xml version=""1.0"" encoding=""utf-8""?><Subject>Hello World!</Subject>
+```
+
+The above code can be reviewed in [a passing test within our test suite here](https://github.com/ExtendedXmlSerializer/home/blob/8ae06e2aff399a32625f0f7c29a68a2631646484/test/ExtendedXmlSerializer.Tests.ReportedIssues/Issue282Tests_Converters.cs).
+
 ## Serialization of Dictionary
 
 You can serialize generic dictionary, that can store any type.
