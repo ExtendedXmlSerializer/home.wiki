@@ -43,9 +43,9 @@ With a `TypeConfiguration` configuration object, a system is able to configure a
 
 ## `MemberConfiguration`
 
-[[API Reference]()]
+[[API Reference](https://extendedxmlserializer.github.io/documentation/reference/ExtendedXmlSerializer.Configuration.IMemberConfiguration-2.html)]
 
-TBD
+The member configuration is where configuration occurs for a type's member within a configuration container.  Using this object, a system can configure how a type's member is serialized and deserialized during their respective processes.
 
 # Application Components
 
