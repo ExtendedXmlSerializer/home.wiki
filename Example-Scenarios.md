@@ -1,3 +1,93 @@
+## Configured Containers
+
+The ExtendedXmlSerializer API allows for you to create pre-configured configuration containers, known as configuration profiles.  This is useful for encapsulating re-used configurations so that you can use them across different projects, or if you have different ways you would like to configure your container and would like to easily switch between them during development.
+
+You define your profiles and then create a configuration container through the use of the `ConfiguredContainer` static class to create a `ConfigurationContainer` that is configured via the provided configuration profile.
+
+Let's first start with a simple configuration profile:
+
+``` csharp
+	sealed class Subject
+	{
+		public int Number { get; set; }
+
+		public string Message { get; set; }
+	}
+
+	sealed class SimpleProfile : IConfigurationProfile
+	{
+		public static SimpleProfile Default { get; } = new SimpleProfile();
+
+		SimpleProfile() {}
+
+		public IConfigurationContainer Get(IConfigurationContainer parameter) => parameter.Type<Subject>()
+		                                                                                  .Member(x => x.Message)
+		                                                                                  .Name("NewMessage");
+	}
+```
+
+Now let's create a configuration container with the profile.  The configuration profile will apply its encapsulated configurations to the container once it has been created. We do this through the use of a `ConfiguredProfile.New` call:
+
+``` csharp
+	var container = ConfiguredContainer.New<SimpleProfile>();
+
+	var serializer = container.UseAutoFormatting()
+	                          .EnableImplicitTyping(typeof(Subject))
+	                          .UseOptimizedNamespaces()
+	                          .Create();
+	var instance = new Subject {Message = "Hello World!"};
+	var document = serializer.Serialize(instance);
+```
+
+And the result:
+
+``` xml
+<?xml version="1.0" encoding="utf-8"?><Issue282Tests_Profiles-Subject Number="0" NewMessage="Hello World!" />
+```
+
+You can also combine configuration profiles:
+
+``` csharp
+	sealed class ComplexProfile : CompositeConfigurationProfile
+	{
+		public static ComplexProfile Default { get; } = new ComplexProfile();
+
+		ComplexProfile() : base(SimpleProfile.Default, NumberProfile.Default) {}
+	}
+
+	sealed class NumberProfile : IConfigurationProfile
+	{
+		public static NumberProfile Default { get; } = new NumberProfile();
+
+		NumberProfile() {}
+
+		public IConfigurationContainer Get(IConfigurationContainer parameter) => parameter.Type<Subject>()
+		                                                                                  .Member(x => x.Number)
+		                                                                                  .Name("NewNumber");
+	}
+```
+
+Create:
+
+``` csharp
+	var container = ConfiguredContainer.New<ComplexProfile>();
+
+	var serializer = container.UseAutoFormatting()
+	                          .EnableImplicitTyping(typeof(Subject))
+	                          .UseOptimizedNamespaces()
+	                          .Create();
+	var instance = new Subject {Message = "Hello World!", Number = 123};
+	var document = serializer.Serialize(instance);
+```
+
+Result:
+
+``` xml
+<?xml version="1.0" encoding="utf-8"?><Issue282Tests_Profiles-Subject Number="123" NewMessage="Hello World!" />
+```
+
+All of the above code is verified and can be [reviewed in a passing test within our test suite here](https://github.com/ExtendedXmlSerializer/home/blob/6a7b4674e4abd9070309da4fd1b5b75cc9bbfe7b/test/ExtendedXmlSerializer.Tests.ReportedIssues/Issue282Tests_Profiles.cs).
+
 ## Monitor Serialization Pipeline
 
 One scenario that you might want to engage in is to monitor events during the serialization (and deserialization) process.  You might want to do this for logging or storage purposes.
