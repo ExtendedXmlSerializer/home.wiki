@@ -20,35 +20,37 @@ As such, there are three primary configuration components that you will work wit
 - `TypeConfiguration<T>`
 - `MemberConfiguration<T, TMember>`
 
-We will start this API Overview with exploring these three configuration elements, and then move onto other primary components used throughout ExtendedXmlSerializer.
+We start this API Overview by exploring these three configuration elements, then move onto other primary components used throughout ExtendedXmlSerializer.
 
-## `ConfigurationContainer`
+## `ConfigurationContainer` [[API Reference](https://extendedxmlserializer.github.io/documentation/reference/ExtendedXmlSerializer.Configuration.ConfigurationContainer.html)]
+The `ConfigurationContainer` is considered the root-level entry object in ExtendedXmlSerializer.  All root serializers created in ExtendedXmlSerializer are done through a `ConfigurationContainer` after it has been created and configured.
+
+Is is through the use of the `ConfigurationContainer`'s `Type<T>` method call that we are able to configure types, which we explore next.
+
+### Configuration Profiles [[API Reference]()]
 TBD
 
-### Configuration Profiles
+## `TypeConfiguration` [[API Reference]()]
 TBD
 
-## `TypeConfiguration`
-TBD
-
-## `MemberConfiguration`
+## `MemberConfiguration` [[API Reference]()]
 TBD
 
 # Application Components
 
 Now that we have explored the configuration components, let's briefly dive into the other featured components used throughout ExtendedXmlSerializer.
 
-## `ISerializer`
+## `ISerializer` [[API Reference]()]
 TBD
 
-## `IElement`
+## `IElement` [[API Reference]()]
 TBD
 
-## `IContents`
+## `IContents` [[API Reference]()]
 TBD
 
-## `IConverter`
+## `IConverter` [[API Reference]()]
 TBD
 
-## `ISerializerExtension`
+## `ISerializerExtension` [[API Reference]()]
 TBD
