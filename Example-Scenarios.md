@@ -1,4 +1,4 @@
-## Configured Containers
+## Configuration Container Profiles
 
 The ExtendedXmlSerializer API allows for you to create pre-configured configuration containers, known as configuration profiles.  This is useful for encapsulating re-used configurations so that you can use them across different projects, or if you have different ways you would like to configure your container and would like to easily switch between them during development.
 
