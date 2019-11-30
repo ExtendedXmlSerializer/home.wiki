@@ -53,15 +53,19 @@ Now that we have explored the configuration components, let's briefly dive into 
 
 ## `ISerializerExtension`
 
-> [API Reference]()
+> [API Reference](https://extendedxmlserializer.github.io/documentation/reference/ExtendedXmlSerializer.ExtensionModel.ISerializerExtension.html)
 
-TBD
+This is the root element in the extension model in ExtendedXmlSerializer.  This is to extensions what the `ConfigurationContainer` is to configuration.
+
+The serializer extension is used to extend a serializer by taking part of its service registration pipeline (think: dependency injection).  Extensions are added as a list and are then processed in the order that they are added.
+
+You can see the `ISerializerExtension` in action within the [Create an Extension example scenario](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios#create-an-extension).
 
 ## `IContents`
 
 > [API Reference](https://extendedxmlserializer.github.io/documentation/reference/ExtendedXmlSerializer.ContentModel.Content.IContents.html)
 
-This interface is what is used to request and resolve content serializers for different types within the object graph as it is being processsed.  This interface is used quite extensively in extensions, mostly by way of [decoration](https://en.wikipedia.org/wiki/Decorator_pattern) and used to intercept and use another implementation of `IContents` in the pipeline.  You can see an example of this [in the example scenario](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios#create-an-extension).
+This interface is what is used to request and resolve content serializers for different types within the object graph as it is being processsed.  This interface is used quite extensively in extensions, mostly by way of [decoration](https://en.wikipedia.org/wiki/Decorator_pattern) and used to intercept in favor of another implementation of `IContents` in the pipeline.  You can see an example of this [in the example scenario](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios#create-an-extension).
 
 ## `ISerializer`
 
