@@ -75,12 +75,20 @@ Also known as a content serializer as it sits in the `ExtendedXmlSerializer.Cont
 
 ## `IConverter`
 
-> [API Reference]()
+> [API Reference](https://extendedxmlserializer.github.io/documentation/reference/ExtendedXmlSerializer.ContentModel.Conversion.IConverter-1.html)
 
-TBD
+Whereas the `ISerializer` content serializer above is meant for complex serialization and deserialization, the `IConverter` is meant for simple deserialization.  The `IConverter` is used via registration to serialize objects to and from a `string` directly.  That is, given a `string`, an `IConverter` will be able to create a object from it, and conversely format a given object into a resulting `string`.
+
+You can see more of this in the Register a Converter example scenario.
 
 ## `IElement`
 
-> [API Reference]()
+> [API Reference](https://extendedxmlserializer.github.io/documentation/reference/ExtendedXmlSerializer.ContentModel.Content.IElement.html)
 
-TBD
+Finally, a word about `IElement`.  This is a specialized component that is used to register different types for emitting elements into the XML document.  By default, ExtendedXmlSerializer captures the following element types:
+
+- Arrays
+- Generic Types
+- Element (default)
+
+While not a common, other types can be used and this component warrants mention in the overview here.
