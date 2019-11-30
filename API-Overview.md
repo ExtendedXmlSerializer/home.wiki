@@ -27,12 +27,12 @@ We start this API Overview by exploring these three configuration elements, then
 
 The `ConfigurationContainer` is considered the root-level entry object in ExtendedXmlSerializer.  All root serializers created in ExtendedXmlSerializer are done through a `ConfigurationContainer` after it has been created and configured.
 
-Is is through the use of the `ConfigurationContainer`'s `Type<T>` method call that we are able to configure types, which we explore next.
+Is is through the use of the `ConfigurationContainer`'s `Type<T>` method call that we are able to configure types, which we explore in the next section.
 
 ### Configuration Profiles
-[[API Reference]()]
+[[API Reference](https://extendedxmlserializer.github.io/documentation/reference/ExtendedXmlSerializer.Configuration.IConfigurationProfile.html)]
 
-TBD
+But first. :)  A quick note about configuration profiles.  Configuration containers can be configured via configuration profiles, which are pre-configured, encapsulated components that can be shared across projects that configure configuration containers in a particular away.  You can [see these in action here](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios#configuration-profiles).
 
 ## `TypeConfiguration`
 [[API Reference]()]
