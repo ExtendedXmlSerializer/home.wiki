@@ -22,6 +22,7 @@
 - [Monitor Serialization Pipeline](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios#monitor-serialization-pipeline)
 - [Create an Extension](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios#create-an-extension)
 - [Register Custom Serializer](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios#register-custom-serializer)
+- [Register a Converter](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios#register-a-converter)
 - [Serialization of Dictionary](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios#serialization-of-dictionary)
 - [Migrate XML Based on Older Class Model](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios#migrate-xml-based-on-older-class-model)
 
