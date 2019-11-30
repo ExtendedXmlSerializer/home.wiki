@@ -40,7 +40,7 @@ Now let's create a configuration container with the profile.  The configuration 
 	string document = serializer.Serialize(instance);
 ```
 
-And the result:
+And the result of the `document` variable above is:
 
 ``` xml
 <?xml version="1.0" encoding="utf-8"?><Issue282Tests_Profiles-Subject Number="0" NewMessage="Hello World!" />
