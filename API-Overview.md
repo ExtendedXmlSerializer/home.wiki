@@ -79,7 +79,7 @@ Also known as a content serializer as it sits in the `ExtendedXmlSerializer.Cont
 
 Whereas the `ISerializer` content serializer above is meant for complex serialization and deserialization, the `IConverter` is meant for simple deserialization.  The `IConverter` is used via registration to serialize objects to and from a `string` directly.  That is, given a `string`, an `IConverter` will be able to create a object from it, and conversely format a given object into a resulting `string`.
 
-You can see more of this in the Register a Converter example scenario.
+You can see more of this in the [Register a Converter example scenario](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios#register-a-converter).
 
 ## `IElement`
 
