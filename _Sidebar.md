@@ -18,6 +18,7 @@
 - [`ISerializerExtension`](https://github.com/ExtendedXmlSerializer/home/wiki/API-Overview#iserializerextension)
 
 [**Example Scenarios**](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios)
+- [Configuration Container Profiles](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios#configuration-container-profiles)
 - [Monitor Serialization Pipeline](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios#monitor-serialization-pipeline)
 - [Create an Extension](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios#create-an-extension)
 - [Register Custom Serializer](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios#register-custom-serializer)
