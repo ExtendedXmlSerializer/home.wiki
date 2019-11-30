@@ -49,15 +49,9 @@ The member configuration is where configuration occurs for a type's member withi
 
 # Application Components
 
-Now that we have explored the configuration components, let's briefly dive into the other featured components used throughout ExtendedXmlSerializer.
+Now that we have explored the configuration components, let's briefly dive into the other featured components used throughout ExtendedXmlSerializer.  These components are not typically used or seen by a casual user of ExtendedXmlSerializer, and are intended to be utilized by extension authors, if they should be so brave to wander into such territory. 😅
 
-## `ISerializer`
-
-> [API Reference]()
-
-TBD
-
-## `IElement`
+## `ISerializerExtension`
 
 > [API Reference]()
 
@@ -65,9 +59,15 @@ TBD
 
 ## `IContents`
 
-> [API Reference]()
+> [API Reference](https://extendedxmlserializer.github.io/documentation/reference/ExtendedXmlSerializer.ContentModel.Content.IContents.html)
 
-TBD
+This interface is what is used to request and resolve content serializers for different types within the object graph as it is being processsed.  This interface is used quite extensively in extensions, mostly by way of [decoration](https://en.wikipedia.org/wiki/Decorator_pattern) and used to intercept and use another implementation of `IContents` in the pipeline.  You can see an example of this [in the example scenario](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios#create-an-extension).
+
+## `ISerializer`
+
+> [API Reference](https://extendedxmlserializer.github.io/documentation/reference/ExtendedXmlSerializer.ContentModel.ISerializer-1.html)
+
+Also known as a content serializer as it sits in the `ExtendedXmlSerializer.ContentModel` namespace.  This is the internal serializer that is returned whenever a serializer for a particular type is resolved.  When a particular type is encountered while traversing an object graph, this is the serializer type that is returned via the `IContents` interface.
 
 ## `IConverter`
 
@@ -75,7 +75,7 @@ TBD
 
 TBD
 
-## `ISerializerExtension`
+## `IElement`
 
 > [API Reference]()
 
