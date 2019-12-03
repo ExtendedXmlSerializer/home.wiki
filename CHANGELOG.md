@@ -1,5 +1,5 @@
-# [Version 3.0.0](https://github.com/ExtendedXmlSerializer/home/releases/tag/3.0.0)
-> 12/03/2019 06:46:39 UTC
+# [ExtendedXmlSerializer v3.0.0](https://github.com/ExtendedXmlSerializer/home/releases/tag/3.0.0)
+> 12/03/2019 07:15:01 UTC
 ##### ``3.0.0``
 This is our first release that makes use of NextRelease (https://www.nextrelease.io/)
 
