@@ -550,3 +550,47 @@ Then, you must register your `TestClassMigrations` class in configuration
                                                                     .AddMigration(new TestClassMigrations())
                                                                     .Create();
 ```
+
+## Unknown Content
+
+Consider the following class:
+
+```
+class Subject {
+    public string Message { get; set; }
+}
+```
+
+And the following Xml:
+
+```
+<Subject>
+	<Unknown>Unexpected content will abort.</Unknown>
+    <Message>Hello World!</Message>
+</Subject>
+```
+
+By default as of 3.x functionality, ExtendedXmlSerializer aborts its reading of the XML document when it reaches any content that it cannot deserialize into the target object.  In this case, this is the `Unknown` element in the provided XML document.  
+
+The result of this aborted operation is an incomplete object that is not fully deserialized, with values not applied to object properties that were not reached before the encountered invalid content in the XML document.
+
+It is fair to say that this is not exactly ideal functionality and it should rather throw to promote better visibility of an invalid document.  In a future breaking change version this will be done after considering community feedback.
+
+However, in the meantime, ExtendedXmlSerializer does provide some control over this scenario for v3.x, via the `WithUnknownContent` method call:
+
+```
+var serializer = new ConfigurationContainer().EnableImplicitTyping(typeof(Subject))
+                                             .WithUnknownContent()
+                                             .Continue()
+                                             .Create();
+...
+```
+
+The `WithUnknownContent` has 3 different options:
+
+1. *Continue*.  This will ignore unknown content and continue reading the document, attempting to process the next element.
+2. *Throw*.  This will throw an exception whenever unknown content is encountered.
+3. *Call*.  Provide a delegate to invoke whenever unknown content is encountered (for logging, etc.)
+
+More discussion around this can be found at the following issue:
+https://github.com/ExtendedXmlSerializer/home/issues/393
