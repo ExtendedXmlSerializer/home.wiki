@@ -90,6 +90,97 @@ Result:
 
 The above code is verified and can be reviewed in [a passing test within our test suite here](https://github.com/ExtendedXmlSerializer/home/blob/6a7b4674e4abd9070309da4fd1b5b75cc9bbfe7b/test/ExtendedXmlSerializer.Tests.ReportedIssues/Issue282Tests_Profiles.cs).
 
+## References
+
+ExtendedXmlSerializer has support for capturing, storing, and re-establishing references within an object graph.  There are two ways of establishing reference identity: implicit (whereby ExtendedXmlSerializer keeps track of identities for you) and explicit (whereby you explicitly specify an identity field used to define an entity identity).
+
+Let's take a look at these two scenarios and examine their resulting document output.  We will use the following classes in our sample code below:
+
+```
+public class Parent {
+    public Child First { get; set; }
+    public Child Second { get; set; }
+}
+
+public class Child {
+    public Guid Id { get; set; }
+    public string Message { get; set; }
+}
+```
+
+### Implicit References
+
+Let's create our serializer and serialize a child object after assigning two values of the same instance:
+
+```
+var serializer = new ConfigurationContainer().EnableImplicitTyping(typeof(Parent), typeof(Child))
+			                                 .UseOptimizedNamespaces()
+			                                 .EnableReferences()
+			                                 .Create();
+
+var child = new Child {Id = Guid.Parse("{64D96027-94CD-4EA4-B102-4EED74BF53B0}"), Message = "Hello World!"};
+var instance = new Parent {First = child, Second = child};
+var document = serializer.Serialize(instance);
+```
+
+Note: You can also implicitly apply references specifically to a type:
+
+```
+var serializer = new ConfigurationContainer().EnableImplicitTyping(typeof(Parent), typeof(Child))
+			                                 .UseOptimizedNamespaces()
+                                             .Type<Child>()
+			                                 .EnableReferences()
+			                                 .Create();
+```
+
+In either case, the `document` variable above contains the following XML (formatted for convenience and readability here):
+
+```
+<?xml version="1.0" encoding="utf-8"?>
+<Parent xmlns:exs="https://extendedxmlserializer.github.io/v2">
+	<First exs:identity="1">
+		<Id>64d96027-94cd-4ea4-b102-4eed74bf53b0</Id>
+		<Message>Hello World!</Message>
+	</First>
+	<Second exs:reference="1" />
+</Parent>
+```
+
+Note the use of `exs:identity` and `exs:reference` attributes.  They are used to denote the source reference and subsequent reference pointers throughout the document, respectfully.  In this case, ExtendedXmlSerializer is keeping track of the identity, and is using that by the `1` identifier.  If an object graph was generated that somehow had a 2nd `Child` reference, its identifier would be `2`, and so on.
+
+After a reference has been established in the document, subsequent references to that original reference are denoted by the `exs:reference="<id>"` attribute, where `<id>` is the id of the reference that should returned and assigned within the object graph when it is deserialized.
+
+### Explicit References
+
+Explicit references work much in the same way as implicit references but use different attributes.  It is considered explicit as you explicitly define the identity when configuring the type on the container.  Note that the resulting identity must be unique otherwise references will be lost.
+
+Using this code:
+
+```
+var serializer = new ConfigurationContainer().EnableImplicitTyping(typeof(Parent), typeof(Child))
+                                             .UseOptimizedNamespaces()
+                                             .Type<Child>()
+                                             .EnableReferences(x => x.Id)
+                                             .Create()
+                                             .ForTesting();
+```
+
+(Note the use of `EnableReferences(x => x.Id)`.)
+
+The result is this document (formatted for readability):
+
+```
+<?xml version="1.0" encoding="utf-8"?>
+<Parent xmlns:exs="https://extendedxmlserializer.github.io/v2">
+	<First Id="64d96027-94cd-4ea4-b102-4eed74bf53b0">
+		<Message>Hello World!</Message>
+	</First>
+	<Second exs:entity="64d96027-94cd-4ea4-b102-4eed74bf53b0" />
+</Parent>
+```
+
+Note the use of `exs:identity` is gone, as well as `exs:reference`.  When explicit references are used, the original reference is serialized as usual, and the `exs:entity` is used on subsequent references that point back to its identity field with the provide identity reference.
+
 ## Monitor Serialization Pipeline
 
 One scenario that you might want to engage in is to monitor events during the serialization (and deserialization) process.  You might want to do this for logging or storage purposes.
