@@ -165,7 +165,7 @@ var serializer = new ConfigurationContainer().EnableImplicitTyping(typeof(Parent
                                              .ForTesting();
 ```
 
-(Note the use of `EnableReferences(x => x.Id)`.)
+(Note the use of `EnableReferences(x => x.Id)` which explicitly configures the identity field used to establish uniqueness.)
 
 The result is this document (formatted for readability):
 
