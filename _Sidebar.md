@@ -19,6 +19,7 @@
 
 [**Example Scenarios**](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios)
 - [Configuration Profiles](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios#configuration-profiles)
+- [References](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios#references)
 - [Monitor Serialization Pipeline](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios#monitor-serialization-pipeline)
 - [Create an Extension](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios#create-an-extension)
 - [Register Custom Serializer](https://github.com/ExtendedXmlSerializer/home/wiki/Example-Scenarios#register-custom-serializer)
