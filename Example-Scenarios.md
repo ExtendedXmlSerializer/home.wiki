@@ -152,7 +152,7 @@ After a reference has been established in the document, subsequent references to
 
 ### Explicit References
 
-Explicit references work much in the same way as implicit references but use different attributes.  It is considered explicit as you explicitly define the identity when configuring the type on the container.  Note that the resulting identity must be unique otherwise references will be lost.
+Explicit references work much in the same way as implicit references but use different attributes.  It is considered explicit as you explicitly define the identity when configuring the type on the container.  Note that the resulting identity must be unique otherwise references will be lost and/or assigned incorrectly upon deserialization.
 
 Using this code:
 
